@@ -36,7 +36,6 @@ export default function Partners() {
       <style jsx>{`
         /* ── Shared ── */
         .section-eyebrow {
-          font-family: "Arial", sans-serif;
           font-size: 11px;
           font-weight: 700;
           letter-spacing: 0.22em;
@@ -86,7 +85,6 @@ export default function Partners() {
         }
 
         .partner-name {
-          font-family: "Arial", sans-serif;
           font-size: 13.5px;
           font-weight: 700;
           letter-spacing: 0.05em;
@@ -141,7 +139,6 @@ export default function Partners() {
         }
 
         .collab-acronym {
-          font-family: "Arial Black", "Arial", sans-serif;
           font-size: 2.8rem;
           font-weight: 900;
           color: #6b1010;
@@ -150,7 +147,6 @@ export default function Partners() {
         }
 
         .collab-fullname {
-          font-family: "Arial Black", "Arial", sans-serif;
           font-size: 13px;
           font-weight: 800;
           color: #111;
@@ -161,7 +157,6 @@ export default function Partners() {
         }
 
         .collab-country {
-          font-family: "Arial", sans-serif;
           font-size: 11px;
           font-weight: 600;
           letter-spacing: 0.2em;

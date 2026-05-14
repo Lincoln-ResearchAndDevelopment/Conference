@@ -5,8 +5,14 @@ import { ArrowRight, Phone, Printer, Mail, MapPin, Smartphone } from "lucide-rea
 
 import { subscribeToNewsletter } from "@/lib/actions/public";
 import { Loader2, CheckCircle2 } from "lucide-react";
+import { useSettings } from "@/lib/context/SettingsContext";
 
 export default function Footer() {
+  const { settings } = useSettings();
+  const currentYear = settings?.conference_year || "2026";
+  const eventTitle = settings?.event_title || "ICSHSM 2026";
+  const organizer = settings?.organizer || "Lincoln University College Nigeria";
+
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -38,13 +44,13 @@ export default function Footer() {
           <div className="space-y-4 lg:col-span-1">
             {/* Logo */}
             <div className="mb-3">
-              <h2 className="text-2xl font-black text-[#9b1d20] tracking-tighter italic">ICSHSM 2026</h2>
+              <h2 className="text-2xl font-black text-[#9b1d20] tracking-tighter italic">{currentYear === "2026" ? "ICSHSM 2026" : eventTitle}</h2>
             </div>
             <h3 className="text-red-900 font-bold text-sm leading-snug">
-              1st International Conference on Sustainable Healthcare and Health Systems Management
+              {settings?.event_title || "1st International Conference on Sustainable Healthcare and Health Systems Management"}
             </h3>
             <p className="text-gray-500 text-xs leading-relaxed">
-              &copy; 2026 ICSHSM. Organized by Lincoln University College Nigeria.
+              &copy; {currentYear} ICSHSM. Organized by {organizer}.
             </p>
           </div>
 
@@ -105,7 +111,7 @@ export default function Footer() {
               Newsletter
             </h4>
             <p className="text-gray-500 text-xs leading-relaxed">
-                Stay updated with the latest news and announcements from ICSHSM 2026.
+                Stay updated with the latest news and announcements from {eventTitle}.
             </p>
             <form onSubmit={handleSubmit} className="relative">
               <input

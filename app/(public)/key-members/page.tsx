@@ -11,7 +11,26 @@ export const metadata: Metadata = {
     "Meet the key members of the ICSHSM 2026 organizing committee — distinguished academics and leaders from Lincoln University College, Nigeria.",
 };
 
-export default function KeyMembersPage() {
+import { createClient } from "@/lib/supabase/server";
+
+export default async function KeyMembersPage() {
+  const supabase = await createClient();
+  const { data: members, error } = await supabase
+    .from("key_members")
+    .select("*")
+    .order("display_order", { ascending: true });
+
+  // Fallback to static data if DB fetch fails or is empty (for initial setup)
+  const displayMembers = (members && members.length > 0) ? members.map(m => ({
+    id: m.member_id || m.id,
+    name: m.name,
+    role: m.role,
+    institution: m.institution,
+    imageUrl: m.image_url,
+    bio: m.bio,
+    credentials: m.credentials
+  })) : keyMembersData;
+
   return (
     <div className="bg-white min-h-screen pb-20">
       {/* Hero Header */}
@@ -41,7 +60,7 @@ export default function KeyMembersPage() {
       {/* Members List */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
         <div className="space-y-10">
-          {keyMembersData.map((member, index) => (
+          {displayMembers.map((member, index) => (
             <MemberCard key={member.id} member={member} index={index} />
           ))}
         </div>

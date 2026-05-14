@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
 });
 
@@ -23,6 +18,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { SettingsProvider } from "@/lib/context/SettingsContext";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -31,18 +28,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      {/*
-        Preconnect to the WordPress media server so DNS resolution + TCP + TLS
-        handshake are done before any image or video requests hit the wire.
-        This shaves ~200–400 ms off first external-image load on cold connections.
-      */}
       <head>
-        {/* Preconnect to media origins if needed */}
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <SettingsProvider>
+          {children}
+        </SettingsProvider>
+      </body>
     </html>
   );
 }

@@ -19,8 +19,8 @@ export async function getDashboardStats() {
     supabase.from("registrations").select("*", { count: "exact", head: true }),
     // 2. Paid Submissions
     supabase.from("registrations").select("*", { count: "exact", head: true }).eq("status", "Paid"),
-    // 3. Abstracts (Presenters)
-    supabase.from("registrations").select("*", { count: "exact", head: true }).eq("submission_type", "Presenter"),
+    // 3. Abstracts (Dedicated Submissions)
+    supabase.from("abstract_submissions").select("*", { count: "exact", head: true }),
     // 4. Gallery Items
     supabase.from("gallery_items").select("*", { count: "exact", head: true }),
     // 5. Recent Registrations

@@ -59,6 +59,21 @@ ALTER TABLE public.homepage_content ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.gallery_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.registrations ENABLE ROW LEVEL SECURITY;
 
+-- 6. Abstract Submissions (Dedicated Table)
+CREATE TABLE IF NOT EXISTS public.abstract_submissions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    full_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    institution TEXT,
+    paper_title TEXT,
+    abstract_url TEXT,
+    mobile_no TEXT,
+    status TEXT DEFAULT 'Pending', -- 'Pending', 'Paid', 'Rejected'
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+ALTER TABLE public.abstract_submissions ENABLE ROW LEVEL SECURITY;
+
 -- Storage Bucket for Gallery
 -- INSERT INTO storage.buckets (id, name, public) VALUES ('gallery', 'gallery', true);
 
@@ -92,6 +107,12 @@ BEGIN
     USING (EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin'))
     WITH CHECK (EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin'));
     CREATE POLICY "Public can submit registrations" ON public.registrations FOR INSERT TO anon WITH CHECK (true);
+
+    -- Abstracts: Admins can manage, Public can insert
+    CREATE POLICY "Admins can manage abstracts" ON public.abstract_submissions FOR ALL TO authenticated 
+    USING (EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin'))
+    WITH CHECK (EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin'));
+    CREATE POLICY "Public can submit abstracts" ON public.abstract_submissions FOR INSERT TO anon WITH CHECK (true);
 EXCEPTION
     WHEN duplicate_object THEN NULL;
 END $$;

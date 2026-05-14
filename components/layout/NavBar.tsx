@@ -8,8 +8,14 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils/cn";
 import { ChevronDown, Menu, X } from "lucide-react";
 
+import { useSettings } from "@/lib/context/SettingsContext";
+
 export const NavBar: React.FC = () => {
   const pathname = usePathname();
+  const { settings } = useSettings();
+  const currentYear = settings?.conference_year || "2026";
+  const eventTitle = settings?.event_title || "ICSHSM 2026";
+
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -38,7 +44,7 @@ export const NavBar: React.FC = () => {
             <Link href="/" className="flex items-center relative h-16 w-48 md:w-56">
               <Image 
                 src="/logo.png" 
-                alt="ICETMTSHS 2026 Logo" 
+                alt={`${eventTitle} Logo`} 
                 fill
                 sizes="(max-width: 768px) 192px, 224px"
                 className="object-contain"

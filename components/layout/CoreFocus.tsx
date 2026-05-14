@@ -82,7 +82,6 @@ export default function ThematicTracks() {
         .tracks-section {
           background-color: #ffffff;
           padding: 80px 64px;
-          font-family: "Arial", sans-serif;
         }
 
         .tracks-inner {
@@ -119,7 +118,6 @@ export default function ThematicTracks() {
           font-weight: 800;
           color: #0f0f0f;
           margin: 0;
-          font-family: "Arial Black", "Arial", sans-serif;
           letter-spacing: -0.02em;
           line-height: 1.1;
         }
@@ -226,7 +224,6 @@ function TrackCard({
           font-weight: 800;
           color: #0f0f0f;
           margin: 0;
-          font-family: "Arial Black", "Arial", sans-serif;
           letter-spacing: -0.01em;
         }
 
@@ -235,7 +232,6 @@ function TrackCard({
           line-height: 1.7;
           color: #555;
           margin: 0;
-          font-family: "Arial", sans-serif;
         }
       `}</style>
     </div>

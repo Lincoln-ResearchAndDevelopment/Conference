@@ -11,13 +11,16 @@ interface HeroData {
   poster_url?: string;
 }
 
+import { useSettings } from "@/lib/context/SettingsContext";
+
 export const HeroSection: React.FC<{ data?: HeroData }> = ({ data }) => {
+  const { settings } = useSettings();
+  
   const defaults = {
-    date: "10TH & 11TH NOVEMBER 2026",
-    title:
-      "1st International Conference on Sustainable Healthcare and Health Systems Management",
-    code: "(ICSHSM, 2026)",
-    organizer: "Lincoln University College, Nigeria",
+    date: settings?.event_date || "10TH & 11TH NOVEMBER 2026",
+    title: settings?.event_title || "1st International Conference on Sustainable Healthcare and Health Systems Management",
+    code: `(ICSHSM, ${settings?.conference_year || "2026"})`,
+    organizer: settings?.organizer || "Lincoln University College, Nigeria",
     video_url: "", 
     poster_url: "/hero.png",
   };

@@ -39,6 +39,11 @@ const menuItems = [
     href: "/admin/registrations",
   },
   {
+    name: "Key Members",
+    icon: Users,
+    href: "/admin/key-members",
+  },
+  {
     name: "Gallery Manager",
     icon: ImageIcon,
     href: "/admin/gallery",

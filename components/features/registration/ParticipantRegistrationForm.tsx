@@ -3,11 +3,20 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Send, UploadCloud, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { submitRegistration } from "@/lib/actions/public";
+import { useSettings } from "@/lib/context/SettingsContext";
 
 export const ParticipantRegistrationForm: React.FC = () => {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [selectedFiles, setSelectedFiles] = useState<{ id?: string, payment?: string }>({});
+  
+  const { settings } = useSettings();
+  const bankDetails = settings?.bank_details || {
+    bankName: "Zenith Bank",
+    accountName: "Lincoln R&D Business LTD",
+    accountNumber: "1311031521",
+    swiftCode: "N/A"
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, type: 'id' | 'payment') => {
     const file = e.target.files?.[0];
@@ -97,16 +106,16 @@ export const ParticipantRegistrationForm: React.FC = () => {
         <div className="bg-[#9b1d20] text-white p-6 rounded-[2rem] shadow-xl relative overflow-hidden group/card max-w-lg mx-auto">
            <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-2xl group-hover/card:bg-white/20 transition-all duration-700" />
            <p className="text-[10px] font-black uppercase tracking-[0.3em] opacity-60 mb-2">Official Payment Account</p>
-           <h3 className="text-xl font-black mb-4 tracking-tight">Zenith Bank</h3>
+           <h3 className="text-xl font-black mb-4 tracking-tight">{bankDetails.bankName}</h3>
            <div className="space-y-3">
               <div className="flex justify-between items-center opacity-80 pb-2 border-b border-white/10">
                  <span className="text-[10px] font-bold uppercase opacity-60">Account Name</span>
-                 <span className="font-black text-sm uppercase">Lincoln R&D Business LTD</span>
+                 <span className="font-black text-sm uppercase">{bankDetails.accountName}</span>
               </div>
                <button 
                 type="button"
                 onClick={() => {
-                  navigator.clipboard.writeText("1311031521");
+                  navigator.clipboard.writeText(bankDetails.accountNumber);
                   const btn = document.getElementById('copy-btn-reg');
                   if (btn) {
                     const originalText = btn.innerHTML;
@@ -118,7 +127,7 @@ export const ParticipantRegistrationForm: React.FC = () => {
               >
                  <div className="text-left">
                    <span className="text-[10px] font-bold uppercase opacity-60 block">Account Number</span>
-                   <span className="text-xl font-black tracking-tighter">1311031521</span>
+                   <span className="text-xl font-black tracking-tighter">{bankDetails.accountNumber}</span>
                  </div>
                  <div id="copy-btn-reg" className="bg-white/10 px-3 py-1.5 rounded-xl text-[10px] font-black tracking-widest uppercase transition-all group-hover/btn:bg-white group-hover/btn:text-[#9b1d20]">
                     Copy

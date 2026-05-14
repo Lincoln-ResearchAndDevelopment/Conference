@@ -6,7 +6,13 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { FeeCard } from "./FeeCard";
 import { Info, AlertCircle, TrendingDown, CreditCard } from "lucide-react";
 
+import { useSettings } from "@/lib/context/SettingsContext";
+
 export const RegistrationFeeContent: React.FC = () => {
+  const { settings } = useSettings();
+  const currentYear = settings?.conference_year || "2026";
+  const eventTitle = settings?.event_title || "ICSHSM 2026";
+
   const [hasError, setHasError] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-50px" });
@@ -68,7 +74,7 @@ export const RegistrationFeeContent: React.FC = () => {
           <SquigglyLine />
         </div>
         <p className="mt-6 text-lg text-gray-600 max-w-2xl leading-relaxed">
-          Join leading experts at ICSHSM 2026. Browse our registration tiers 
+          Join leading experts at {eventTitle}. Browse our registration tiers 
           designed for delegates, scholars, and students.
         </p>
       </div>
@@ -85,8 +91,8 @@ export const RegistrationFeeContent: React.FC = () => {
           <FeeCard
             category="Delegates"
             subCategory="Presenters and Participants"
-            localFee="45,000"
-            internationalFee="100"
+            localFee={settings?.registration_prices?.delegateLocal || "45,000"}
+            internationalFee={settings?.registration_prices?.delegateInt || "100"}
             iconType="delegate"
           />
         </motion.div>
@@ -94,8 +100,8 @@ export const RegistrationFeeContent: React.FC = () => {
           <FeeCard
             category="Research Scholar"
             subCategory="Including PhD Scholars"
-            localFee="45,000"
-            internationalFee="100"
+            localFee={settings?.registration_prices?.scholarLocal || "45,000"}
+            internationalFee={settings?.registration_prices?.scholarInt || "100"}
             iconType="scholar"
           />
         </motion.div>
@@ -103,8 +109,8 @@ export const RegistrationFeeContent: React.FC = () => {
           <FeeCard
             category="Student"
             subCategory="Masters and Bachelor Level"
-            localFee="45,000"
-            internationalFee="100"
+            localFee={settings?.registration_prices?.studentLocal || "45,000"}
+            internationalFee={settings?.registration_prices?.studentInt || "100"}
             iconType="student"
           />
         </motion.div>

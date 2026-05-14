@@ -40,7 +40,7 @@ export const CallForPapersContent: React.FC = () => {
       <div className="mb-12">
         <h1 className="text-4xl sm:text-6xl font-extrabold text-gray-900 tracking-tight mb-4">
           Call For{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#e26955] to-orange-600">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#9b1d20] to-red-600">
             Papers
           </span>
         </h1>

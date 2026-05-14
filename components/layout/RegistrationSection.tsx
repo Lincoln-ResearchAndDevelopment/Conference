@@ -122,7 +122,7 @@ export default function RegistrationSection({ feesData }: { feesData?: FeesConte
                   </a>
                   <a
                     href="mailto:idrisahmed@lincoln.edu.my"
-                    className="contact-item-value text-xs opacity-60 mt-1"
+                    className="hover:text-red-900 transition-colors"
                   >
                     idrisahmed@lincoln.edu.my
                   </a>
@@ -158,14 +158,12 @@ export default function RegistrationSection({ feesData }: { feesData?: FeesConte
       <style jsx>{`
         /* ── Base ── */
         .registration-wrapper {
-          font-family: "Plus Jakarta Sans", sans-serif;
           background: #fdfdfc;
           color: #1a1a1a;
         }
 
         /* ── Section Label ── */
         .section-label {
-          font-family: "Plus Jakarta Sans", sans-serif;
           font-size: 0.68rem;
           font-weight: 700;
           letter-spacing: 0.18em;
@@ -182,7 +180,6 @@ export default function RegistrationSection({ feesData }: { feesData?: FeesConte
         }
 
         .section-title {
-          font-family: "Plus Jakarta Sans", sans-serif;
           font-size: clamp(2.5rem, 5vw, 3.5rem);
           font-weight: 900;
           letter-spacing: -0.04em;
@@ -206,7 +203,6 @@ export default function RegistrationSection({ feesData }: { feesData?: FeesConte
         }
 
         .contact-title {
-          font-family: "Plus Jakarta Sans", sans-serif;
           font-size: clamp(2.5rem, 5vw, 4rem);
           font-weight: 900;
           letter-spacing: -0.05em;
@@ -216,7 +212,6 @@ export default function RegistrationSection({ feesData }: { feesData?: FeesConte
         }
 
         .contact-description {
-          font-family: "Plus Jakarta Sans", sans-serif;
           font-size: 1.1rem;
           font-weight: 500;
           color: #666;
@@ -251,7 +246,6 @@ export default function RegistrationSection({ feesData }: { feesData?: FeesConte
         }
 
         .contact-item-label {
-          font-family: "Plus Jakarta Sans", sans-serif;
           font-size: 0.65rem;
           font-weight: 800;
           letter-spacing: 0.2em;
@@ -261,7 +255,6 @@ export default function RegistrationSection({ feesData }: { feesData?: FeesConte
         }
 
         .contact-item-value {
-          font-family: "Plus Jakarta Sans", sans-serif;
           font-size: 1rem;
           font-weight: 900;
           color: #111;

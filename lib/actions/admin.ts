@@ -317,3 +317,28 @@ export async function updatePassword(newPassword: string) {
     return { error: error.message };
   }
 }
+
+/**
+ * 7. Conference Settings Management
+ */
+export async function getConferenceSettings() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("conference_settings")
+    .select("*");
+  
+  if (error) return [];
+  return data;
+}
+
+export async function updateConferenceSetting(key: string, value: any) {
+  const supabase = await checkAuth();
+  const { error } = await supabase
+    .from("conference_settings")
+    .upsert({ key, value }, { onConflict: "key" });
+
+  if (error) return { success: false, error: error.message };
+  
+  revalidatePath("/", "layout");
+  return { success: true };
+}
